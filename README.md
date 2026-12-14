@@ -206,10 +206,10 @@ with five visualizers that follow the notes and drums of the song.
   releases page; nothing about you or your files is sent.
 - **Drag & drop** a film onto the window to open it; taskbar buttons and progress;
   the screen does not go to sleep during playback.
-- **File associations** — register AstraGL for 16 video formats and open a film on
-  double-click, with a switch in the interface to register or unregister. It is
-  per-user, needs no administrator rights, and repairs itself if you move the
-  portable kit to another folder.
+- **File associations** — register AstraGL for 17 video and 12 music formats and
+  open a film or a song on double-click, with a switch in the interface to register
+  or unregister. It is per-user, needs no administrator rights, and repairs itself
+  if you move the portable kit to another folder.
 - Frameless custom title bar, fullscreen, and a polished floating control panel.
 
 ---
