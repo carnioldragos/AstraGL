@@ -240,7 +240,7 @@ with five visualizers that follow the notes and drums of the song.
 
 - Windows 10 / 11 (64-bit)
 - GPU: NVIDIA RTX 30-series / AMD RX 6000-series or newer
-- The app itself is ~250 MB unpacked; FFmpeg (optional, see below) is a separate ~160 MB
+- The app itself is ~330 MB unpacked; FFmpeg (optional, see below) is a separate ~160 MB
   download that unpacks to ~400+ MB on disk
 
 ---
