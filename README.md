@@ -12,7 +12,7 @@ Clean, sharp, smooth playback — every post-processing filter runs live on the 
 
 ---
 
-> 💡 **The player is free** — every picture, audio and playback feature, with no
+> 💡 **The player is now free** — every picture, audio and playback feature, with no
 > watermark and no time limit. Only **AI Interpolation (RIFE)** needs a license:
 > it is fully unlocked for 3 days, then runs 5 minutes per session (afterwards the
 > film continues at its original frame rate). Internet is required once to
