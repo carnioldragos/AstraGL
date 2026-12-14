@@ -250,6 +250,11 @@ with five visualizers that follow the notes and drums of the song.
 1. Download **`AstraGL Player v1.3.0`** from the [Releases](../../releases)
    page — a ready-to-play kit, no installation needed (portable).
 2. Unzip it and run `AstraGL Player.exe`.
+   If Windows shows **"Windows protected your PC"** (SmartScreen), click
+   **More info → Run anyway**. The app is not yet signed with a paid code-signing
+   certificate, so Windows does not recognize the publisher of a new version until
+   enough people have run it. Softpedia has tested it as
+   [100% Clean](https://www.softpedia.com/get/Multimedia/Video/Video-Players/AstraGL-Player.shtml).
 3. On first launch, the app will offer a one-click **"Download FFmpeg"** button.
    FFmpeg is required for legacy and incompatible formats (AVI, DivX, MPEG-2,
    AC3/DTS audio, etc.) — used for demuxing, transcoding, and re-encoding on the
