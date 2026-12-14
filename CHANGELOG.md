@@ -2,6 +2,281 @@
 
 All notable changes to AstraGL Player are documented here.
 
+## [1.3.0] — 2026-12-14
+
+### License
+- **The player is now free**: every feature, with no watermark and no playback
+  limit. Only **AI Interpolation (RIFE)** needs a license. It is fully unlocked for
+  the first 3 days, then runs 5 minutes per session (counted only while a film plays
+  with interpolation on); a notice comes one minute before, and afterwards the film
+  continues at its original frame rate until activation.
+
+### Motion
+- **AI Interpolation.** In-between frames are now created by a neural network
+  (RIFE 4.6) running on your graphics card, fine-tuned for film. Pans, faces and
+  fast action move far smoother and cleaner than before. It works whenever
+  interpolation is on (the Interpolation button turns both on and off).
+- A film opened right after starting the player now waits a moment until AI
+  Interpolation is ready, instead of starting with standard interpolation. A
+  passing decoding error no longer moves the whole film to the slower standard
+  decoder (where AI Interpolation cannot run): the player retries first.
+- **AI resolution: Auto, 832×352 or 640×288.** A new list in the settings panel
+  sets the size the AI works at. Auto (the default) starts at 832×352 and steps
+  down to 640×288 by itself if the graphics card cannot keep up, instead of
+  dropping to standard interpolation; the panel shows what is running. Auto
+  remembers its choice separately for 4K films and for the rest, so one demanding
+  4K film no longer lowers the resolution for a 1080p one.
+- **AI first, real frames otherwise.** The older block-motion interpolation is now
+  off by default: while the AI model loads or switches resolution, the film plays
+  its own real frames instead of a lower-quality guess.
+- **Interp Strength** slider (default 80%) sets how smooth motion looks, from film
+  to fully fluid, over its whole range, and fast action keeps that same strength
+  instead of being held back.
+- **Sharper fast pans.** The AI model now estimates large camera movements at a
+  coarser scale first, so fast panning shots come out clearer, with fine text
+  (credits, signs) kept as clean as before.
+- **RIFE Confidence** (on by default): when people or objects sweep in front of the
+  camera, uncertain areas get a soft motion blur instead of tearing. Scenery seen
+  through car windows, with reflections on the glass, is no longer doubled.
+  The subject the camera follows stays sharp. Ordinary scenes are not affected.
+  Interpolation itself is never reduced, so fast scenes stay fully smooth; only
+  the soft motion blur is added where tearing would show.
+  The blur follows the camera movement, so it covers doubled background next to
+  the subject the camera follows. It fades in gradually instead of switching on
+  at once, and starts fresh after every scene cut, so entering a busy scene or
+  cutting to a new shot no longer causes a small stutter.
+- **Fast pans without fragments.** On very fast camera pans the per-pixel check
+  of AI interpolation used to leave small pieces of the previous frame behind;
+  it now eases off gradually as the pan speeds up and comes back gradually after
+  it, so fast pans stay clean and smooth, with no stutter from switching.
+- **Static text over pans** (credits, burned-in titles, channel logos) no longer
+  flickers, with AI or standard interpolation: it stays on the real frames while
+  the picture behind it moves smoothly.
+- **Even motion on every monitor.** The player picks the drawing rhythm that gives
+  each image the same time on screen: 3+3 refreshes at 144 Hz, 5+5 at 240 Hz, and
+  likewise from 100 Hz up to 600 Hz. On 60 Hz monitors every refresh now shows its
+  own position, in equal steps.
+- **Scene Cuts** (on by default, for AI and standard interpolation): shows the real
+  frame on hard scene cuts instead of a faint blend of the two scenes. Flashes and
+  explosions are no longer taken for scene cuts. With the option off, standard
+  interpolation keeps moving through flashes instead of pausing.
+- Scene cuts, flashes, lightning and explosions keep moving smoothly, and smooth
+  motion resumes right after a cut.
+- Films start and resume without the stutter of the first seconds, including 4K
+  HDR films opened right after starting the player.
+- No more one-second stumble right after a film starts: compiled picture
+  shaders are now all kept ready between launches (the cache was too small).
+- **TV broadcasts converted to 30 fps** (a 24 or 25 fps film with one frame
+  repeated in every 5 or 6) are detected when the film opens and played at their
+  real frame rate, so motion no longer hitches several times a second.
+- **Burned-in subtitles and text over moving pictures** are detected and kept on
+  the real frames: no broken letters, no motion blur over the text, and the
+  subtitle band at the bottom stays clean while the scene behind it pans.
+- Objects that move only a little (a face, a hand) next to fast motion are no
+  longer smeared; fire and chaotic action no longer leave torn patches; thin
+  fixed lines over a moving picture (a rifle scope cross) stay steady.
+- Smoother 4K playback with AI Interpolation: the heavy checks run once per frame
+  pair instead of on every drawn image, and AI work is scheduled between screen
+  refreshes, so fewer refreshes are missed on native 4K films.
+- **AI resolution Auto** now really steps down to 640×288 on 4K films when the
+  graphics card cannot keep up, and switching resolution during playback no
+  longer crashes.
+- Interpolation is on again for small videos (below 480p).
+- TV broadcast detection (one repeated frame in every 5 or 6) now looks only at
+  30 fps films: 24 fps animation was sometimes mistaken for it and stuttered until
+  the player was restarted.
+- Films start with picture and sound together: the image no longer runs ahead of
+  the sound or stands still for 2 seconds at the start.
+- The fast decoder is retried twice when it fails to start, before the player
+  falls back to the slower one.
+- No more stutter in the first minute of HDR films with many chapters: their
+  chapter preview images are now made from a single key frame, at low priority,
+  and are kept on disk (each one costs 0.4 s of processor time instead of up to 8 s).
+
+### Picture
+- **Details Auto is on by default**: Fine, Medium and Large Details are set by
+  the player for each film.
+- **Source De-halo** (on by default, 720p and lower): many 720p releases were
+  sharpened before encoding and carry a thin dark or bright line along strong edges.
+  The player now evens out that line before its own detail filters, so they no
+  longer make it stronger. Highlights, reflections and hair are left alone.
+- **Smoother diagonal edges when enlarging** (SD, 720p and 1080p on a larger
+  screen): on clear edges the enlargement now follows the direction of the edge,
+  so stair-stepped diagonals come out as continuous lines, closer to the 4K
+  original. Textures and grain are enlarged as before.
+- **Edge AA** is gentler by default (0.30 up to 720p, 0.20 up to 1080p) and now
+  leaves fine textures alone: it was smoothing detail such as sparkle on fabric,
+  while the new enlargement already smooths diagonal edges.
+- **Micro Contrast** is stronger by default (0.70, was 0.50), for SDR and HDR films
+  alike, and Reset returns to it.
+- **Smaller films are enlarged like mpv** (high-quality EWA Lanczos with
+  sharpening), so SD and 720p look cleaner on large screens.
+- **Fit Processing to Screen**: filters run at your screen's resolution, with the
+  actual processing resolution shown under the option. Replaces 4K GPU Downscale.
+- Sharpen is now **Thin Edges** (default) or **RCAS**; the other modes were removed.
+- Detail Enhance and Temporal Detail were removed: measured on real films, they did
+  not add detail.
+- Super Upscale 8K pauses while Display Sync is on and comes back on its own.
+- **8K films** play without dropped frames: they are converted on the graphics card
+  to 4K while playing. Very large files are scaled down on input. On AMD graphics
+  cards the conversion now runs fully on the graphics card (AMD AMF), about five
+  times faster than before, so 8K films that froze or did not start now play; if
+  it is not available, the player falls back by itself. HLG films keep their
+  colors.
+- **Dolby Vision Profile 5** films now get AI Interpolation: they are converted on
+  the graphics card to HDR10 with the same colors, instead of playing at the
+  film's own frame rate.
+- **Interlaced films and old codecs** (MPEG-2, VC-1/WMV and others) are converted on
+  the graphics card for hardware decoding, so they get the full picture pipeline.
+  Deinterlacing is decided frame by frame: TV transfers that mix progressive film
+  and interlaced scenes keep the film parts untouched, and interlaced files that
+  are labeled progressive (common on 1080i HDTV recordings) are detected and
+  deinterlaced.
+- **Aspect ratio** (key **R**): Auto, 4:3, 16:9 or 2.35:1, remembered per film,
+  for files whose aspect ratio is labeled wrong (a 4:3 film shown stretched).
+
+### Audio
+- **Lossless sound after processing.** When the player processes the sound
+  (loudness normalization, Dialog Compressor, 5.1 to stereo downmix, or converting
+  AC3/DTS and other formats), it passes it on as lossless FLAC instead of
+  compressing it again to AAC.
+- **Loudnorm is on by default**, together with the Dialog Compressor, so quiet
+  dialogue and loud action are evened out from the first film.
+- **Headphone Surround** (optional): 5.1/7.1 soundtracks on headphones as virtual
+  speakers around you.
+- **Dialog Compressor** (on by default): quieter action, clearer dialogue, before
+  loudness normalization. Its switch is greyed out while Loudnorm is off or Night
+  mode is on, where it has no effect.
+- Dialogue stays more in front when 5.1 is mixed down to stereo; Voice Clarity 50%
+  and 3D Enhance 110% by default.
+
+### Playback
+- The center play/pause button gets a soft glow on its ring and a slightly larger
+  icon when the mouse is over it, fading in over 0.3 s.
+- **Continue watching**: the start screen lists your unfinished films, with time
+  left; click one to resume it. If a film was moved or renamed, a window offers to
+  search your drives for it (same or similar name) or to locate it yourself; the
+  saved position and track choices follow it to the new location.
+- **Close video** button returns to the start screen.
+- **Drag & drop**: drop a film on the window to open it, or a subtitle file to load
+  it on the current film.
+- A film that was moved, renamed or is on a drive whose letter changed now shows
+  "File not found" instead of a codec error, and the film that was playing keeps
+  going. While you pick another film, the current one pauses and resumes if you
+  cancel.
+- **Mini player**: a small, always-on-top window with only the film, resizable
+  from its edges and corners, with play/pause, seek and a vertical volume slider.
+  Double-click for fullscreen; leaving fullscreen returns to the mini player.
+- **Chapters**: marks on the seek bar, preview images, PageUp / PageDown to jump.
+  On films with very many chapters, the bar shows only the ones far enough apart
+  to tell them apart; PageUp / PageDown still go through all of them.
+- **Next / previous file** in the same folder (`N` / `P`), and **Auto-play next
+  file** at the end of a video.
+- **Cast to a TV**: besides the VLC link, AstraGL Cast now finds Chromecast and
+  DLNA TVs on your network and plays the film on them, starting where you are,
+  with pause / play from the player. The TV plays the file itself, so it must
+  support the film's format.
+- **Screenshot** (`S`), saved next to the video file.
+- Hovering the seek bar shows the time under the mouse, with a thin vertical
+  marker on the bar at that point (it snaps to chapter marks).
+- The settings panel scrolls smoothly with the mouse wheel, in smaller steps.
+- **Your audio and subtitle choice is remembered per film**, including "No
+  subtitles" and subtitle files, and comes back when you open the film again.
+- The centre play / pause button fades in gradually as the mouse gets closer.
+- `Esc` leaves the mini player.
+- The Open dialog remembers the last folder.
+- **Taskbar**: previous / play-pause / next buttons on the window preview, and the
+  film's progress on the taskbar icon.
+- The screen no longer goes to sleep or starts the screensaver while a film plays.
+- **Vertical and narrow films** open in a window wide enough for the controls,
+  with the film centred.
+- On narrow windows the control bar hides less important buttons and keeps them in
+  a **⋯** menu (volume, Cast, Mini player, previous / next file, Screenshot).
+
+### Subtitles
+- **Blu-ray (PGS) subtitles** are now shown, with their original look and position.
+  They load from where you are in the film, also after a jump. Text Size and
+  Ctrl + drag apply to them too.
+- **Auto load subtitle** (on by default, Subtitle Settings): opening a film loads
+  the subtitle in your language (the new **Subtitle language** list, or the
+  Default Audio Language when set to Same as Audio), from the film itself (forced-only
+  tracks are skipped) or from a subtitle file next to the film. With **Load English
+  Subtitle** on, an English subtitle is loaded when none is found in your language.
+- `,` and `.` shift subtitles by 0.1 s for the current film.
+- Subtitle Settings: text colour, shadow, and a background box behind each line
+  (colour and opacity), remembered between sessions.
+
+### Music and visualizers
+- **Music playback**: MP3, FLAC, M4A, AAC, WAV, OGG, Opus, WMA, ALAC, APE, WavPack
+  and MKA open like films (Open, drag & drop, or double-click once the player is
+  registered). Title and artist come from the song's tags, the cover is shown
+  when there is one (a vinyl record when there is not), and songs appear in
+  Continue watching with a vinyl icon.
+- **Five visualizers**, chosen in the new visualizer panel (equalizer button in the
+  bottom bar). The player reads the notes and drums of the song in advance, so
+  the picture lands on the beat:
+  - **Sonic Disk**: a disc of spectrum bars with the cover in the middle, neon
+    hexagon shockwaves on bass hits (stronger hits, bigger waves) and particles.
+  - **Note Highway**: the song comes down a five-lane road toward a strike line,
+    one lane per instrument group (kick, snare & toms, bass, melody, cymbals),
+    from an analysis of the instrument attacks. The buttons at the bottom mute a
+    frequency range of the sound (they work on frequencies, not on separate
+    instruments).
+  - **Canyon Run**: a ship flies through a valley carved into the spectrum, with
+    ridges on the beats and a hyperspace jump at the start and end.
+  - **Ocean Waves**: bass rolls as big slow swells, treble ripples near the shore,
+    foam on the hits and the sun shining on the water.
+  - **Neon City**: a sports car drives through a synthwave city. Buildings are the
+    frequencies, their windows light up with the music and signs flash on the
+    drums; traffic overtakes with turn signals and cars come the other way.
+- **Reverse** button: plays the song backwards (prepared in memory, no files
+  written) and every visualizer runs backwards with it; the synthwave sun becomes
+  the moon. Switching back is instant.
+- Per-style options: colors (remembered per song), speed, height, beat ridges,
+  rainbow, Sun/Moon, and the song title that can be moved with Ctrl + drag.
+- **Repeat**, volume remembered between sessions, and the player follows the
+  Windows mute of your output device.
+- The song title sits on the sun (or the moon) in Note Highway, Canyon Run, Ocean
+  Waves and Neon City; for the first three songs a small hint under it says it can
+  be moved with Ctrl + drag.
+- A photosensitivity note is in the visualizer panel; Shockwaves and hit flashes
+  can be turned off.
+
+### Other
+- **New version notice**: once at start-up the player checks for a new version and
+  offers a download link to the official GitHub releases page, or to skip that
+  version. Nothing about you or your files is sent.
+- **Night mode** (moon button): quieter explosions, clearer dialogue and a
+  dimmer picture for late viewing.
+- **Animated clips** (`Shift+S`): saves the next 5 seconds, with interpolation
+  and filters, as an animated WebP next to the film.
+- **Keyboard shortcuts**: a new ⌨ button next to About lists every shortcut.
+- **Welcome tour**: five short screens on first start show what the player does,
+  including the music visualizers and how Cast works; it can be opened again from
+  About.
+- The window appears only once its contents are drawn, without an empty frame
+  while the player starts.
+- No more short stutter the first time the settings panel, a menu or the centre
+  play button is used during a film.
+- **A/B compare** (`A`): with interpolation on, the split view now shows the film's
+  original frames on the left and the processed, interpolated picture on the right,
+  with a divider line that stays visible in the mini player.
+  The original view shows the film's own frame rate (for example 24 FPS) in its
+  label, since the `F` counter keeps counting the screen's redraws.
+- Closing the player during playback no longer leaves a hidden process running.
+- **8K on AMD graphics with an Intel processor**: conversion now runs on the AMD card
+  instead of the processor's built-in graphics, which played sound without picture.
+  If a conversion ever stalls, the player switches to the original stream after 20 s.
+- **FFmpeg added by hand is found right away**: if you copy `ffmpeg.exe` and
+  `ffprobe.exe` into the `resources` folder while the "FFmpeg Required" window is
+  open, the player continues by itself, without a restart.
+- **Diagnostic report** for support (Settings): saves a text file with your system
+  and player settings, without file names.
+- The `C` overlay counts brief audio dropouts during playback.
+- The `G` view for RIFE Confidence is easier to read: the picture stays in colour,
+  blue marks where motion blur is added, and a live line explains why Confidence
+  is active or idle at that moment.
+
 ## [1.2.5] — 2026-09-24
 
 ### Motion
