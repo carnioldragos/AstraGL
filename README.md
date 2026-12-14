@@ -110,7 +110,8 @@ with five visualizers that follow the notes and drums of the song.
   scenes stay smooth without specks or tearing.
 - **Built for every kind of source** — hand-drawn animation, 25/29.97 fps TV
   conversions of 24fps films and variable frame rate videos are recognised
-  automatically. Scene cuts, flashes and explosions are detected and shown clean.
+  automatically. Scene cuts show the real frame instead of a blend of two scenes;
+  flashes and explosions are not mistaken for cuts and keep moving smoothly.
 - **Frame-budget watchdog** — keeps playback smooth on lighter GPUs by easing the
   heaviest options for the current film only.
 
